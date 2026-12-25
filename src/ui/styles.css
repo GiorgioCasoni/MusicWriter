@@ -1,0 +1,891 @@
+/* Neutral tones, one accent colour (interface § 2.1). Both themes meet WCAG AA contrast. */
+:root {
+  color-scheme: light dark;
+  --surface: #f3f3f2;
+  --panel: #fbfbfa;
+  --border: #d6d6d3;
+  --text: #1d1d1b;
+  --text-muted: #5c5c58;
+  --accent: #1f5fbf;
+  /* Text and icons on the accent colour. */
+  --on-accent: #ffffff;
+  --desk: #e4e4e1;
+  --page: #ffffff;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1e1f21;
+    --panel: #26272a;
+    --border: #3a3b3f;
+    --text: #ececea;
+    --text-muted: #a9a9a5;
+    --accent: #7aa7ff;
+    --on-accent: #10182a;
+    --desk: #141517;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app {
+  display: grid;
+  grid-template: 'toolbar toolbar toolbar' auto 'left pages right' 1fr 'status status status' 28px / 200px 1fr 260px;
+  min-height: 0;
+  height: 100%;
+}
+
+/* A closed panel gives its column to the pages. */
+.app.no-left {
+  grid-template-columns: 0 1fr 260px;
+}
+
+.app.no-right {
+  grid-template-columns: 200px 1fr 0;
+}
+
+.app.no-left.no-right {
+  grid-template-columns: 0 1fr 0;
+}
+
+.toolbar {
+  grid-area: toolbar;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.panel {
+  padding: 8px 12px;
+  background: var(--panel);
+  overflow: auto;
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.panel-left {
+  grid-area: left;
+  border-right: 1px solid var(--border);
+}
+
+.panel-right {
+  grid-area: right;
+  border-left: 1px solid var(--border);
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.pages {
+  grid-area: pages;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: auto;
+  padding: 24px;
+  background: var(--desk);
+}
+
+/* The start screen (DOC-1). */
+.start-screen {
+  margin: auto;
+  padding: 24px;
+  max-width: 720px;
+}
+
+.start-screen h2,
+.start-dialog h2 {
+  margin-top: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.start-points {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 132px;
+  padding: 14px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+}
+
+.start-point:hover {
+  border-color: var(--accent);
+}
+
+.start-glyph {
+  height: 44px;
+  font-size: 28px;
+  line-height: 44px;
+}
+
+.start-glyph-score,
+.start-glyph-tablature {
+  font-family: Bravura, serif;
+  font-size: 30px;
+  line-height: 60px;
+}
+
+.start-glyph-tablature {
+  font-size: 20px;
+  line-height: 48px;
+}
+
+.start-name {
+  font-weight: 600;
+}
+
+.start-hint {
+  font-size: 12px;
+}
+
+.start-files {
+  margin-top: 20px;
+}
+
+.start-recent-title {
+  margin: 18px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.start-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button.link {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+}
+
+button.link:hover {
+  text-decoration: underline;
+}
+
+/* The page stays white in both themes (GEN-6); its size comes from the zoom (DOC-5). */
+.page {
+  flex: none;
+  background: var(--page);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+
+.page {
+  position: relative;
+  user-select: none;
+}
+
+.page-writing {
+  cursor: crosshair;
+}
+
+.page-svg,
+.page-svg > svg,
+.page-overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lyrics-editor {
+  position: absolute;
+  width: 7em;
+  transform: translate(-50%, -50%);
+  font: inherit;
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #1d1d1b;
+}
+
+/* VexFlow measures in here: in the DOM and laid out, but out of sight (engine § 5.1). */
+.engrave-host {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  width: 4000px;
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.zoom select {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.export-dialog,
+.instrument-dialog,
+.import-dialog {
+  min-width: 360px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.export-dialog h2,
+.instrument-dialog h2,
+.import-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.export-dialog fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.notice {
+  margin-left: auto;
+  color: var(--text);
+}
+
+.status {
+  grid-area: status;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Score tools: groups of small buttons; a pressed button shows the accent. */
+.score-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 4px 0;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tool,
+.icon {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--page);
+  color: #1d1d1b;
+  font: inherit;
+}
+
+.tool-on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tool:disabled,
+.icon:disabled {
+  opacity: 0.4;
+}
+
+.glyph {
+  font-family: Bravura, serif;
+  font-size: 20px;
+  line-height: 1;
+  /* Bravura's text box is far taller than the sign: it must not catch the clicks meant for the buttons nearby. */
+  pointer-events: none;
+}
+
+.instrument-list {
+  columns: 2;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.instrument-list label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.block-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The name of a block on its own line, its buttons under it: the panel is narrow. */
+.block-entry > .part {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.block-entry > .part > .block-name {
+  flex: 1 0 100%;
+  padding: 2px 4px;
+}
+
+.block-entry > .part-list {
+  margin-left: 12px;
+}
+
+.block-entry h3 {
+  margin: 8px 0 4px;
+  font-size: 13px;
+}
+
+.part-list {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.part {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.part-dragged {
+  opacity: 0.5;
+}
+
+.part-name {
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.part-focused .part-name {
+  border-color: var(--accent);
+}
+
+.properties-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-row,
+.button-row {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.field-row > .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+}
+
+/* Chords. */
+.progression-editor {
+  position: absolute;
+  transform: translateY(-50%);
+  font: inherit;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #1d1d1b;
+}
+
+.chord-dialog {
+  max-width: 760px;
+}
+
+.chord-head,
+.chord-editor,
+.proposal-row,
+.chord-row,
+.fingers,
+.add-block-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chord-editor {
+  align-items: flex-start;
+  margin: 8px 0;
+}
+
+.chord-editor-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proposal-row {
+  min-height: 56px;
+  margin: 4px 0;
+}
+
+.proposal-label {
+  width: 6em;
+  color: var(--text-muted);
+}
+
+.proposal {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.proposal-button {
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.proposal-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The editing grid is drawn like the page: black on white, whatever the theme. */
+.fret-editor,
+.keyboard-editor {
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.fret-editor line {
+  stroke: #1d1d1b;
+  stroke-width: 1.5;
+}
+
+.fret-editor .nut {
+  fill: #1d1d1b;
+}
+
+.fret-editor .fret-number {
+  fill: #1d1d1b;
+  font-size: 14px;
+}
+
+.fret-editor .dot {
+  fill: #1d1d1b;
+}
+
+.fret-editor .open {
+  fill: none;
+  stroke: #1d1d1b;
+  stroke-width: 1.5;
+}
+
+.fret-editor .muted-mark line {
+  stroke-width: 2;
+}
+
+.fret-editor .hit,
+.keyboard-editor .key {
+  cursor: pointer;
+}
+
+.fret-editor .hit {
+  fill: transparent;
+}
+
+.fret-editor .hit:hover {
+  fill: rgb(31 95 191 / 15%);
+}
+
+.keyboard-editor .key-white {
+  fill: #ffffff;
+  stroke: #1d1d1b;
+}
+
+.keyboard-editor .key-black {
+  fill: #1d1d1b;
+  stroke: #1d1d1b;
+}
+
+.keyboard-editor .key-pressed {
+  fill: var(--accent);
+}
+
+.dialog-buttons .spacer {
+  flex: 1;
+}
+
+.add-block {
+  margin-top: 12px;
+}
+
+.add-block-menu {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.chord-symbol {
+  font-weight: bold;
+  min-width: 3em;
+}
+
+/* One finger choice under each string of the grid: 30 px apart, the first string 34 px from the edge. */
+.fingers {
+  gap: 0;
+  padding-left: 19px;
+}
+
+.fingers select {
+  width: 30px;
+  padding: 0;
+  font-size: 12px;
+}
+
+/* Songs. The field that takes the keys sits on the caret, invisible: the caret is drawn on the page. */
+.caret-input {
+  position: fixed;
+  width: 2px;
+  height: 1em;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  overflow: hidden;
+  resize: none;
+  opacity: 0;
+  pointer-events: none;
+  caret-color: transparent;
+}
+
+.song-chord-field {
+  position: absolute;
+  width: 6em;
+  font: inherit;
+  font-weight: bold;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #1d1d1b;
+}
+
+.toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-group button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chord-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+/* Document properties (DOC-3, DOC-4): two fields side by side, the four margins in a grid. */
+.field-pair,
+.field-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+}
+
+.field-group {
+  margin: 0;
+  padding: 4px 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.field-pair input,
+.field-group input {
+  width: 100%;
+  min-width: 0;
+}
+
+.document-entry {
+  margin-bottom: 6px;
+}
+
+/* A part of the window that failed (GEN-7). */
+.error-box {
+  margin: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--border) 35%, transparent);
+}
+
+.error-box p {
+  margin: 4px 0 8px;
+}
+
+/* Export window: the choices on the left, the preview on the right. */
+.export-columns {
+  display: grid;
+  grid-template-columns: minmax(16em, 1fr) 220px;
+  gap: 12px;
+  align-items: start;
+}
+
+.export-preview {
+  margin: 0;
+}
+
+.export-preview figcaption {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.export-preview img {
+  display: block;
+  max-width: 220px;
+  max-height: 280px;
+  border: 1px solid var(--border);
+  /* A checkerboard shows a transparent background. */
+  background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+}
+
+/* The keyboard cursor of the chord grid (GEN-5): the grid is always on white. */
+.fret-editor:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.fret-editor .grid-cursor {
+  fill: none;
+  stroke: #1f5fbf;
+  stroke-width: 2.5;
+}
+
+.fret-editor .grid-barre-start {
+  fill: none;
+  stroke: #1f5fbf;
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+/* Playback (PLY-1, PLY-4, PLY-5): the speed field of the toolbar and the mixer of the properties. */
+.tool-field {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.speed-input {
+  width: 4.5em;
+  height: 28px;
+  font: inherit;
+}
+
+.mixer-part {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  margin: 4px 0;
+}
+
+.mixer-part .mixer-name {
+  grid-column: 1 / -1;
+}
+
+.mixer-part input[type='range'] {
+  width: 100%;
+}
+
+/* GPI-3: the import report and the import in progress. */
+.import-dialog {
+  max-width: min(640px, 90vw);
+}
+
+.import-dialog progress {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.import-report-list {
+  max-height: 50vh;
+  overflow: auto;
+  margin-bottom: 12px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  user-select: text;
+}
+
+.import-report-list h3 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+
+.import-report-list ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+/* Help menu: the quick guide and the licences. */
+.help-dialog {
+  width: min(720px, 90vw);
+}
+
+.help-body {
+  max-height: 60vh;
+  overflow: auto;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  user-select: text;
+}
+
+.help-body h3 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+
+.help-body pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+
+.help-licenses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-licenses summary {
+  cursor: pointer;
+  padding: 2px 0;
+}

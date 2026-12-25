@@ -1,0 +1,925 @@
+{
+  "formatVersion": 2,
+  "id": "doc80",
+  "meta": {
+    "title": "Voce e pianoforte",
+    "subtitle": "Anacrusi, terzina, due voci, finali, legature",
+    "composer": "",
+    "lyricist": "",
+    "arranger": "",
+    "copyright": ""
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "marginsMm": {
+      "top": 15,
+      "right": 14,
+      "bottom": 15,
+      "left": 14
+    },
+    "staffSizeMm": 6.5,
+    "textSizePt": 11,
+    "showPageNumbers": true
+  },
+  "instruments": [
+    {
+      "id": "voc",
+      "name": "Voce",
+      "shortName": "V.",
+      "kind": "pitched",
+      "midiProgram": 52,
+      "writtenToSounding": {
+        "semitones": 0,
+        "steps": 0
+      }
+    },
+    {
+      "id": "pno",
+      "name": "Pianoforte",
+      "shortName": "Pf.",
+      "kind": "keyboard",
+      "midiProgram": 0,
+      "writtenToSounding": {
+        "semitones": 0,
+        "steps": 0
+      }
+    }
+  ],
+  "shapes": [],
+  "blocks": [
+    {
+      "id": "b81",
+      "type": "score",
+      "measures": [
+        {
+          "id": "m82",
+          "time": {
+            "beats": 3,
+            "beatType": 4
+          },
+          "key": {
+            "fifths": 0,
+            "mode": "major"
+          },
+          "actualDuration": [
+            1,
+            4
+          ],
+          "tempo": {
+            "text": "Andante",
+            "metronome": {
+              "beat": {
+                "base": 4,
+                "dots": 0
+              },
+              "bpm": 84
+            }
+          }
+        },
+        {
+          "id": "m83",
+          "repeatStart": true,
+          "rehearsalMark": "A"
+        },
+        {
+          "id": "m84"
+        },
+        {
+          "id": "m85",
+          "repeatEnd": {
+            "times": 2
+          },
+          "volta": [
+            1
+          ]
+        },
+        {
+          "id": "m86",
+          "volta": [
+            2
+          ],
+          "rightBarline": "final"
+        }
+      ],
+      "parts": [
+        {
+          "id": "pv",
+          "instrumentId": "voc",
+          "name": "Voce",
+          "shortName": "V.",
+          "view": "staff",
+          "showTabRhythm": false,
+          "visible": true,
+          "rows": [
+            {
+              "id": "r87",
+              "clef": "treble"
+            }
+          ],
+          "measures": [
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e60",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n61",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "La",
+                              "continues": "none"
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e62",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n63",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "tieToNext": false
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "ri",
+                              "continues": "hyphen"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e88",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n89",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 5
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "ga",
+                              "continues": "extender"
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e58",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n59",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "di",
+                              "continues": "hyphen"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e90",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n91",
+                              "pitch": {
+                                "step": "A",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "pro",
+                              "continues": "hyphen"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e92",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n93",
+                              "pitch": {
+                                "step": "B",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "va",
+                              "continues": "extender"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e66",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n67",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 5
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "ga",
+                              "continues": "none"
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": [
+                        {
+                          "id": "t94",
+                          "firstEventId": "e58",
+                          "eventCount": 3,
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e68",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n69",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "tieToNext": true
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "pro",
+                              "continues": "extender"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e70",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n71",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 5
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e64",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n65",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 5
+                              }
+                            }
+                          ],
+                          "lyrics": [
+                            {
+                              "verse": 1,
+                              "text": "va.",
+                              "continues": "none"
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pp",
+          "instrumentId": "pno",
+          "name": "Pianoforte",
+          "shortName": "Pf.",
+          "view": "staff",
+          "showTabRhythm": false,
+          "visible": true,
+          "rows": [
+            {
+              "id": "r95",
+              "clef": "treble"
+            },
+            {
+              "id": "r96",
+              "clef": "bass"
+            }
+          ],
+          "measures": [
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e97",
+                          "type": "rest",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": []
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                },
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e98",
+                          "type": "rest",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": []
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e72",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n73",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            },
+                            {
+                              "id": "n74",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "dynamic": "p"
+                        },
+                        {
+                          "id": "e75",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n76",
+                              "pitch": {
+                                "step": "F",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            },
+                            {
+                              "id": "n77",
+                              "pitch": {
+                                "step": "A",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ],
+                          "dynamic": "mf"
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                },
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e78",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n79",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 3
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e99",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n100",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    },
+                    {
+                      "events": [
+                        {
+                          "id": "e101",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n102",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e103",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n104",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                },
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e105",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n106",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 2
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e107",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n108",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 3
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e109",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n110",
+                              "pitch": {
+                                "step": "B",
+                                "alter": 0,
+                                "octave": 3
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e111",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n112",
+                              "pitch": {
+                                "step": "F",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            },
+                            {
+                              "id": "n113",
+                              "pitch": {
+                                "step": "B",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                },
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e114",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n115",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 2
+                              }
+                            }
+                          ],
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e116",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n117",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            },
+                            {
+                              "id": "n118",
+                              "pitch": {
+                                "step": "G",
+                                "alter": 0,
+                                "octave": 4
+                              }
+                            },
+                            {
+                              "id": "n119",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 5
+                              }
+                            }
+                          ],
+                          "articulations": [
+                            "fermata"
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                },
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e120",
+                          "type": "notes",
+                          "duration": {
+                            "base": 2,
+                            "dots": 1
+                          },
+                          "notes": [
+                            {
+                              "id": "n121",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 2
+                              }
+                            },
+                            {
+                              "id": "n122",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 3
+                              }
+                            }
+                          ],
+                          "articulations": [
+                            "fermata"
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": [],
+      "spans": [
+        {
+          "id": "s123",
+          "kind": "slur",
+          "fromEventId": "e62",
+          "toEventId": "e66",
+          "side": "above"
+        },
+        {
+          "id": "s124",
+          "kind": "crescendo",
+          "fromEventId": "e72",
+          "toEventId": "e75",
+          "side": "below"
+        }
+      ],
+      "showMeasureNumbers": true,
+      "showConcertPitch": false
+    }
+  ]
+}

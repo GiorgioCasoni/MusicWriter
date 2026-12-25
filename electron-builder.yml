@@ -1,0 +1,55 @@
+# Installable packages (GEN-8). `npm run package` builds the one for this system;
+# the pipeline (.github/workflows/pipeline.yml) builds all three. Packages are not signed.
+appId: io.github.giocasoni.musicwriter
+productName: Music Writer
+copyright: Copyright 2026 Giorgio Casoni
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**
+  - package.json
+  - LICENSE.md
+extraResources:
+  - from: LICENSE.md
+    to: LICENSE.md
+fileAssociations:
+  - ext: mwr
+    name: Music Writer document
+    description: Music Writer document
+    mimeType: application/x-music-writer
+    role: Editor
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  license: LICENSE.md
+  artifactName: Music-Writer-setup.${ext}
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.music
+  icon: build/icon.png
+dmg:
+  artifactName: Music-Writer-${arch}.${ext}
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  category: Audio
+  icon: build/icon.png
+  maintainer: Giorgio Casoni
+  synopsis: Scores, tablature, chord diagrams and lyrics with chords
+appImage:
+  artifactName: Music-Writer.${ext}
+deb:
+  artifactName: Music-Writer-amd64.${ext}

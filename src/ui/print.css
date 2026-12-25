@@ -1,0 +1,17 @@
+/* The print window shows only the pages, one per sheet, with no margins (architecture § 3.7). */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: white;
+}
+
+.print-page {
+  display: block;
+  break-after: page;
+  overflow: hidden;
+}
+
+.print-page:last-child {
+  break-after: auto;
+}

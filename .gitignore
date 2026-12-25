@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+release/
+coverage/
+test-results/
+playwright-report/
+spike/audio.js
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# Guitar Pro files that are not free of rights: local tests only
+tests/fixtures/guitar-pro/private/

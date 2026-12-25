@@ -1,0 +1,647 @@
+{
+  "formatVersion": 2,
+  "id": "doc15",
+  "meta": {
+    "title": "Documento misto",
+    "subtitle": "Tutti i tipi di blocco",
+    "composer": "",
+    "lyricist": "",
+    "arranger": "",
+    "copyright": ""
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "marginsMm": {
+      "top": 15,
+      "right": 14,
+      "bottom": 15,
+      "left": 14
+    },
+    "staffSizeMm": 6.5,
+    "textSizePt": 11,
+    "showPageNumbers": true
+  },
+  "instruments": [
+    {
+      "id": "gtr7",
+      "name": "Chitarra 7 corde",
+      "shortName": "Ch.",
+      "kind": "fretted",
+      "midiProgram": 25,
+      "writtenToSounding": {
+        "semitones": -12,
+        "steps": -7
+      },
+      "fretted": {
+        "tuning": [
+          64,
+          59,
+          55,
+          50,
+          45,
+          40,
+          35
+        ],
+        "frets": 24,
+        "capo": 0
+      }
+    }
+  ],
+  "shapes": [
+    {
+      "id": "am7",
+      "kind": "fretted",
+      "symbol": "Am7",
+      "tuning": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "frets": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        "x"
+      ],
+      "fingers": [
+        null,
+        1,
+        null,
+        2,
+        null,
+        null
+      ],
+      "barres": [],
+      "firstFret": 1,
+      "visibleFrets": 4
+    },
+    {
+      "id": "csm",
+      "kind": "fretted",
+      "symbol": "C#m",
+      "tuning": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "frets": [
+        4,
+        5,
+        6,
+        6,
+        4,
+        "x"
+      ],
+      "fingers": [
+        1,
+        2,
+        4,
+        3,
+        1,
+        null
+      ],
+      "barres": [
+        {
+          "fret": 4,
+          "firstString": 1,
+          "lastString": 5
+        }
+      ],
+      "firstFret": 4,
+      "visibleFrets": 4
+    },
+    {
+      "id": "kc",
+      "kind": "keyboard",
+      "symbol": "Cmaj7",
+      "notes": [
+        {
+          "step": "C",
+          "alter": 0,
+          "octave": 4
+        },
+        {
+          "step": "E",
+          "alter": 0,
+          "octave": 4
+        },
+        {
+          "step": "G",
+          "alter": 0,
+          "octave": 4
+        },
+        {
+          "step": "B",
+          "alter": 0,
+          "octave": 4
+        }
+      ],
+      "firstOctave": 4,
+      "octaves": 1
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b16",
+      "type": "text",
+      "style": "body",
+      "align": "left",
+      "text": "Esempio che usa ogni tipo di blocco del formato."
+    },
+    {
+      "id": "b17",
+      "type": "diagrams",
+      "perRow": 4,
+      "size": "medium",
+      "orientation": "vertical",
+      "showFingers": true,
+      "items": [
+        {
+          "id": "i18",
+          "shapeId": "am7"
+        },
+        {
+          "id": "i19",
+          "shapeId": "csm"
+        },
+        {
+          "id": "i20",
+          "shapeId": "kc"
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "type": "progression",
+      "measuresPerRow": 4,
+      "time": {
+        "beats": 4,
+        "beatType": 4
+      },
+      "showDiagrams": false,
+      "measures": [
+        {
+          "id": "pm22",
+          "repeatStart": true,
+          "chords": [
+            {
+              "id": "c23",
+              "symbol": "Am7",
+              "beats": 4,
+              "shapeId": "am7"
+            }
+          ]
+        },
+        {
+          "id": "pm24",
+          "chords": [
+            {
+              "id": "c25",
+              "symbol": "D7",
+              "beats": 2
+            },
+            {
+              "id": "c26",
+              "symbol": "G7",
+              "beats": 2
+            }
+          ]
+        },
+        {
+          "id": "pm27",
+          "chords": [
+            {
+              "id": "c28",
+              "symbol": "Cmaj7",
+              "beats": 4,
+              "shapeId": "kc"
+            }
+          ]
+        },
+        {
+          "id": "pm29",
+          "repeatEnd": {
+            "times": 2
+          },
+          "chords": [
+            {
+              "id": "c30",
+              "symbol": null,
+              "beats": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "type": "score",
+      "measures": [
+        {
+          "id": "m32",
+          "time": {
+            "beats": 4,
+            "beatType": 4
+          },
+          "key": {
+            "fifths": 0,
+            "mode": "minor"
+          },
+          "tempo": {
+            "metronome": {
+              "beat": {
+                "base": 4,
+                "dots": 0
+              },
+              "bpm": 96
+            }
+          }
+        },
+        {
+          "id": "m33",
+          "rightBarline": "final"
+        }
+      ],
+      "parts": [
+        {
+          "id": "p34",
+          "instrumentId": "gtr7",
+          "name": "Chitarra",
+          "shortName": "Ch.",
+          "view": "staff+tab",
+          "showTabRhythm": false,
+          "visible": true,
+          "rows": [
+            {
+              "id": "r35",
+              "clef": "treble"
+            }
+          ],
+          "measures": [
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e37",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n36",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 1,
+                              "fret": 0
+                            }
+                          ],
+                          "chord": {
+                            "symbol": "Am7",
+                            "shapeId": "am7",
+                            "showDiagram": true
+                          }
+                        },
+                        {
+                          "id": "e5",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n1",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 2,
+                              "fret": 1
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e6",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n2",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 2,
+                              "fret": 3
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e7",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n3",
+                              "pitch": {
+                                "step": "C",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 3,
+                              "fret": 5
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e8",
+                          "type": "notes",
+                          "duration": {
+                            "base": 8,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n4",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 3,
+                              "fret": 7
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e39",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n38",
+                              "pitch": {
+                                "step": "A",
+                                "alter": 0,
+                                "octave": 4
+                              },
+                              "string": 4,
+                              "fret": 7,
+                              "vibrato": true
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            },
+            {
+              "rows": [
+                {
+                  "voices": [
+                    {
+                      "events": [
+                        {
+                          "id": "e11",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n9",
+                              "pitch": {
+                                "step": "B",
+                                "alter": 0,
+                                "octave": 2
+                              },
+                              "string": 7,
+                              "fret": 0
+                            },
+                            {
+                              "id": "n10",
+                              "pitch": {
+                                "step": "F",
+                                "alter": 1,
+                                "octave": 3
+                              },
+                              "string": 6,
+                              "fret": 2
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e14",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n12",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 3
+                              },
+                              "string": 7,
+                              "fret": 3
+                            },
+                            {
+                              "id": "n13",
+                              "pitch": {
+                                "step": "A",
+                                "alter": 0,
+                                "octave": 3
+                              },
+                              "string": 6,
+                              "fret": 5
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e41",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n40",
+                              "pitch": {
+                                "step": "D",
+                                "alter": 0,
+                                "octave": 6
+                              },
+                              "string": 2,
+                              "fret": 15,
+                              "bend": {
+                                "kind": "bend",
+                                "quarterTones": 4
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "e43",
+                          "type": "notes",
+                          "duration": {
+                            "base": 4,
+                            "dots": 0
+                          },
+                          "notes": [
+                            {
+                              "id": "n42",
+                              "pitch": {
+                                "step": "E",
+                                "alter": 0,
+                                "octave": 5
+                              },
+                              "string": 1,
+                              "fret": 0,
+                              "dead": true
+                            }
+                          ]
+                        }
+                      ],
+                      "tuplets": []
+                    }
+                  ],
+                  "clefChanges": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": [],
+      "spans": [
+        {
+          "id": "s44",
+          "kind": "hammerPull",
+          "fromEventId": "e5",
+          "toEventId": "e6",
+          "fromNoteId": "n1",
+          "toNoteId": "n2",
+          "side": "auto"
+        },
+        {
+          "id": "s45",
+          "kind": "slide",
+          "fromEventId": "e7",
+          "toEventId": "e8",
+          "fromNoteId": "n3",
+          "toNoteId": "n4",
+          "side": "auto"
+        },
+        {
+          "id": "s46",
+          "kind": "palmMute",
+          "fromEventId": "e11",
+          "toEventId": "e14",
+          "side": "auto"
+        }
+      ],
+      "showMeasureNumbers": true,
+      "showConcertPitch": false
+    },
+    {
+      "id": "b47",
+      "type": "pageBreak"
+    },
+    {
+      "id": "b48",
+      "type": "lyrics",
+      "columns": 1,
+      "sections": [
+        {
+          "id": "sec49",
+          "label": "Strofa 1",
+          "lines": [
+            {
+              "id": "l50",
+              "text": "Questa è la prima riga del testo di prova",
+              "chords": [
+                {
+                  "id": "a51",
+                  "at": 0,
+                  "symbol": "Am7",
+                  "shapeId": "am7"
+                },
+                {
+                  "id": "a52",
+                  "at": 20,
+                  "symbol": "C#m",
+                  "shapeId": "csm"
+                }
+              ]
+            },
+            {
+              "id": "l53",
+              "text": "e questa è la seconda, con un accordo in fondo",
+              "chords": [
+                {
+                  "id": "a54",
+                  "at": 11,
+                  "symbol": "G7"
+                },
+                {
+                  "id": "a55",
+                  "at": 48,
+                  "symbol": "Cmaj7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec56",
+          "label": "Ritornello",
+          "lines": [
+            {
+              "id": "l57",
+              "text": "Una riga senza accordi",
+              "chords": []
+            }
+          ]
+        }
+      ],
+      "showDiagrams": true
+    }
+  ]
+}

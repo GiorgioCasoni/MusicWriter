@@ -1,0 +1,18 @@
+{
+  "name": "music-writer-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "esbuild audio.src.js --bundle --format=iife --outfile=audio.js && node serve.mjs",
+    "guitar-pro": "node guitar-pro.mjs"
+  },
+  "dependencies": {
+    "@coderline/alphatab": "1.9.0",
+    "@vexflow-fonts/academico": "1.0.1",
+    "@vexflow-fonts/bravura": "1.0.2",
+    "spessasynth_core": "4.4.16",
+    "spessasynth_lib": "4.4.13",
+    "vexflow": "5.11.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

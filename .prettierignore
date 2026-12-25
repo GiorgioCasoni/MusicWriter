@@ -1,0 +1,13 @@
+out/
+dist/
+release/
+coverage/
+test-results/
+playwright-report/
+spike/
+examples/
+package-lock.json
+# Documentation is written by hand, tables included.
+*.md
+tests/golden/__goldens__/
+resources/chords/

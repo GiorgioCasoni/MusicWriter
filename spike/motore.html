@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- Prova del motore: striscia alta -> sistemi separati -> pagina mista, clic sul rigo, PNG. Codice usa e getta. -->
+<title>Prova motore spartiti</title>
+<style>
+  body { margin: 0; background: #ddd; font: 14px sans-serif }
+  #bar { padding: 8px } #page { background: #fff; width: 794px; height: 1123px; margin: 0 auto; display: block }
+  #work { position: absolute; left: -10000px; top: 0 }
+  @media print { @page { size: A4; margin: 0 } #bar, #work { display: none } body { background: #fff } #page { margin: 0 } }
+</style>
+<div id="bar"><button id="png">PNG del sistema 2 (trasparente, 300 dpi)</button> <span id="info">Clicca su un rigo</span></div>
+<svg id="page" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="work"></div>
+<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
+<script type="module">
+const V = window.VexFlow, NS = 'http://www.w3.org/2000/svg';
+const MARGIN = 14, CONTENT_W = 210 - 2 * MARGIN, STAFF_MM = 6.2;
+await document.fonts.ready; // obbligatorio: il layout misura i caratteri
+
+// 1. Specifica dichiarativa: pianoforte (2 righi) + chitarra (rigo e tablatura a 7 corde)
+const N = 12, ph = [], pl = [], gs = [], gt = [], spans = [];
+const note = (id, keys, duration, extra = {}) => ({ note: { keys, duration, ...extra }, id });
+for (let i = 0; i < N; i++) {
+  const p = `m${i}`;
+  ph.push({ voices: [{ notes: [note(p + 'p0', ['f#/5'], 'q'), note(p + 'p1', ['a/5'], 'q'), note(p + 'p2', ['d/5', 'f#/5'], 'h')] }] });
+  pl.push({ voices: [{ notes: [note(p + 'l0', ['d/3', 'a/3'], 'h', { clef: 'bass' }), note(p + 'l1', ['a/2'], 'h', { clef: 'bass' })] }] });
+  gs.push({ voices: [{ autoBeam: true, notes: ['b/3', 'e/4', 'g/4', 'a/4', 'd/5', 'e/5', 'g/5', 'b/4'].map((k, j) => note(`${p}g${j}`, [k], '8')) }], chords: [{ note: p + 'g0', text: 'Am7' }] });
+  // VexFlow: str 1 = corda acuta, come nel nostro modello
+  gt.push({ voices: [{ notes: [[7, 0], [6, 0], [5, 10], [5, 12], [4, 12], [3, 9], [2, 8], [3, 4]].map(([str, fret], j) => ({ tab: { positions: [{ str, fret }], duration: '8' }, id: `${p}t${j}`, drawStem: false })) }] });
+  spans.push({ id: 'hp' + i, kind: 'slur', from: p + 't2', to: p + 't3' }); // hammer-on/pull-off
+  if (i % 2 === 0 && i + 1 < N) spans.push({ id: 'sl' + i, kind: 'slur', from: p + 'p0', to: `m${i + 1}p2`, side: 'above' });
+}
+ph[N - 1].endBarline = V.BarlineType.END;
+let composition; // oggetti VexFlow dell'ultimo layout: servono per la geometria
+const spec = {
+  staves: [
+    { id: 'ph', name: 'Pianoforte', shortName: 'Pf.', clef: 'treble', key: 'D', time: '4/4', measures: ph },
+    { id: 'pl', clef: 'bass', key: 'D', time: '4/4', measures: pl },
+    { id: 'gs', name: 'Chitarra', shortName: 'Ch.', clef: 'treble', key: 'D', time: '4/4', measures: gs },
+    { id: 'gt', kind: 'tab', options: { numLines: 7 }, showTimeSignature: false, measures: gt },
+  ],
+  accidentals: 'key-aware',
+  continuous: {
+    mode: 'balanced', measureNumbers: true, courtesy: true, textLanes: 'system', verticalSpacing: 'profile', spans,
+    groups: [{ first: 'ph', last: 'pl', type: 'brace', barlines: true }, { first: 'gs', last: 'gt', type: 'bracket', barlines: true }],
+    boundaries: [{ measure: 1, repeatStart: true, rehearsal: 'A' }, { measure: 4, repeatEnd: true }],
+  },
+  engraving: { place: (score) => { composition = score } }, // richiamato a ogni layout: vale l'ultimo
+};
+
+// 2. Striscia: un "foglio" largo quanto l'area utile e molto alto, così non ci sono salti pagina
+const result = new V.Publication(spec).render(document.getElementById('work'), {
+  paper: { width: CONTENT_W, height: 5000 }, margins: { top: 2, right: 0, bottom: 2, left: 0 },
+  staffSize: STAFF_MM, pageNumbers: false, maxExtraGap: 0,
+});
+const strip = result.pages[0];
+const groups = [...strip.svg.children].filter((e) => e.tagName === 'g' && e.hasAttribute('transform'));
+if (result.pages.length !== 1 || groups.length !== strip.systems.length) throw new Error('La struttura SVG di VexFlow è cambiata');
+
+// 3. Geometria: coordinate native VexFlow -> mm. Lo scostamento si ricava da una testa di nota nota.
+const scale = STAFF_MM / 40;
+const geometry = strip.systems.map((s) => {
+  const id = `m${s.measures[0] - 1}p0`, n = composition.getNote(id), head = strip.heads.get(id)[0].bounds;
+  return { dy: head.y + head.h / 2 - n.getYs()[0] * scale, dx: head.x - n.getAbsoluteX() * scale };
+});
+
+// 4. Pagina mista: testo, due sistemi, testo
+const page = document.getElementById('page');
+const text = (x, y, value, bold) => { const t = document.createElementNS(NS, 'text'); Object.entries({ x, y, 'font-size': 4, 'font-family': 'Academico', 'font-weight': bold ? 'bold' : 'normal' }).forEach(([k, v]) => t.setAttribute(k, v)); t.textContent = value; page.append(t) };
+text(MARGIN, 20, 'Am7', true); text(60, 20, 'D', true); text(MARGIN, 25, 'Una riga di testo di prova con gli accordi sopra');
+let y = 32; const placed = [];
+strip.systems.slice(0, 2).forEach((s, i) => {
+  const holder = document.createElementNS(NS, 'g');
+  holder.setAttribute('transform', `translate(${MARGIN} ${y - s.y})`); holder.append(groups[i].cloneNode(true)); page.append(holder);
+  placed.push({ system: i, offset: y - s.y, top: y, bottom: y + s.height }); y += s.height + 3;
+});
+text(MARGIN, y + 8, 'Il testo riprende sotto i sistemi');
+
+// 5. Dal clic (mm nella pagina) a rigo, battuta, altezza o corda, evento più vicino
+window.locate = (px, py) => {
+  const target = placed.find((p) => py >= p.top && py <= p.bottom); if (!target) return null;
+  const { dx, dy } = geometry[target.system], nx = (px - MARGIN - dx) / scale, ny = (py - target.offset - dy) / scale;
+  let best = null;
+  for (const m of strip.systems[target.system].measures) composition.staves[m - 1].forEach((stave, staff) => {
+    if (nx < stave.getX() || nx > stave.getX() + stave.getWidth()) return;
+    const lines = spec.staves[staff].kind === 'tab' ? 7 : 5, top = stave.getYForLine(0), gap = stave.getSpacingBetweenLines();
+    const distance = Math.max(top - ny, ny - (top + gap * (lines - 1)), 0);
+    if (!best || distance < best.distance) best = { distance, measure: m, staff: spec.staves[staff].id, lines, half: Math.round((ny - top) / (gap / 2)), staffIndex: staff };
+  });
+  if (!best) return null;
+  const events = composition.voices[best.measure - 1][best.staffIndex].flatMap((v) => v.getTickables());
+  const nearest = events.map((e, index) => ({ index, d: Math.abs(e.getAbsoluteX() - nx) })).sort((a, b) => a.d - b.d)[0].index;
+  const { measure, staff, half } = best;
+  return best.lines === 7 ? { measure, staff, string: Math.min(7, Math.max(1, Math.round(half / 2) + 1)), event: nearest } : { measure, staff, stepsBelowTopLine: half, event: nearest };
+};
+page.addEventListener('click', (e) => {
+  const r = page.getBoundingClientRect(), k = 210 / r.width;
+  document.getElementById('info').textContent = JSON.stringify(window.locate((e.clientX - r.left) * k, (e.clientY - r.top) * k));
+});
+
+// 6. PNG trasparente: i font vanno incorporati nell'SVG, altrimenti l'immagine usa caratteri di ripiego
+const base64 = async (url) => { const a = new Uint8Array(await (await fetch(url)).arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s) };
+window.systemPng = async (index, dpi = 300) => {
+  const F = 'node_modules/@vexflow-fonts/', s = strip.systems[index], m = 2, k = dpi / 25.4, w = s.width + 2 * m, h = s.height + 2 * m;
+  const svg = document.createElementNS(NS, 'svg'), style = document.createElementNS(NS, 'style');
+  style.textContent = `@font-face{font-family:Bravura;src:url(data:font/woff2;base64,${await base64(F + 'bravura/bravura.woff2')})}@font-face{font-family:Academico;src:url(data:font/woff2;base64,${await base64(F + 'academico/academico.woff2')})}`;
+  Object.entries({ xmlns: NS, viewBox: `${s.x - m} ${s.y - m} ${w} ${h}`, width: w * k, height: h * k }).forEach(([a, v]) => svg.setAttribute(a, v));
+  svg.append(style, groups[index].cloneNode(true));
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  await img.decode(); await new Promise((r) => setTimeout(r, 300)); // i font incorporati possono arrivare un attimo dopo decode()
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) });
+  canvas.getContext('2d').drawImage(img, 0, 0); return canvas.toDataURL('image/png');
+};
+document.getElementById('png').onclick = async () => Object.assign(document.createElement('a'), { href: await window.systemPng(1), download: 'sistema.png' }).click();
+window.test = { strip, geometry, placed, scale, MARGIN, diagnostics: result.diagnostics }; window.ready = true;
+</script>

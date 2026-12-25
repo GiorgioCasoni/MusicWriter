@@ -1,0 +1,247 @@
+# The pipeline of Music Writer, on every push and pull request. Stages, each waiting for the one before:
+#
+#   build → static verify → dynamic verify → test → docs → package → release
+#
+# - build:          the app, once, into out/ (plain JavaScript, the same on every system)
+# - static verify:  types, lint (module boundaries included), formatting, licences of the dependencies
+# - dynamic verify: unit and property tests with coverage of src/core ≥ 90%, on the three systems
+# - test:           end-to-end, golden and playback-sync tests on the built app, on the three systems
+# - docs:           every relative link of the Markdown files reaches a file and a heading
+# - package:        installable packages, on the default branch and on version tags only
+# - release:        on a version tag such as v1.2.0, a GitHub release with the packages
+#
+# The packages are not signed: the README explains the warnings of Windows and macOS.
+name: Pipeline
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the same branch replaces a pipeline still running; tags always run to the end.
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Build the app
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  static-verify:
+    name: Static verify
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Licences of the production dependencies
+        run: npm run check:licenses
+
+  dynamic-verify:
+    name: Dynamic verify (${{ matrix.os }})
+    needs: static-verify
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Unit and property tests, with coverage
+        run: npm run test:coverage
+
+      - name: Keep the coverage report
+        if: always() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  test:
+    name: Test (${{ matrix.os }})
+    needs: dynamic-verify
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          electron: 'true'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: out/
+
+      # The sync project runs after the others on purpose: a window covered by other windows gets one
+      # frame a second from Chromium (tests § 6.1).
+      - name: End-to-end, golden and sync tests (Linux, virtual display)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npx playwright test --project=e2e --project=golden --project=sync
+
+      - name: End-to-end, golden and sync tests
+        if: runner.os != 'Linux'
+        run: npx playwright test --project=e2e --project=golden --project=sync
+
+      - name: Keep the Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: test-results/
+          retention-days: 14
+
+  docs:
+    name: Docs
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Links of the documentation
+        run: npm run check:docs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: |
+            docs/
+            README.md
+            LEGGIMI.md
+            CONTRIBUTING.md
+            CHANGELOG.md
+            LICENSE.md
+          retention-days: 30
+
+  package:
+    name: Package (${{ matrix.os }})
+    needs: docs
+    if: >-
+      github.event_name == 'push' &&
+      (startsWith(github.ref, 'refs/tags/v') ||
+       github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+          - os: macos-latest
+            target: --mac
+          - os: ubuntu-latest
+            target: --linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          electron: 'true'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: out/
+
+      - name: Package
+        run: npx electron-builder ${{ matrix.target }} --publish never
+        env:
+          # No signing certificates: electron-builder must not look for one in the keychain.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Install, open, export and uninstall the Windows package
+        if: runner.os == 'Windows'
+        run: npm run package:smoke
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.os }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Release
+    needs: package
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The tag matches the version and the changelog
+        id: version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::The tag is ${GITHUB_REF_NAME}, but package.json says ${version}."
+            exit 1
+          fi
+          # The notes are the changelog section of this version, up to the next one.
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${version}."
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          path: packages
+          merge-multiple: true
+
+      # Published, not a draft: the download links of the website point to the latest release.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "${GITHUB_REF_NAME}" packages/*
+          --repo "${GITHUB_REPOSITORY}"
+          --title "Music Writer ${{ steps.version.outputs.version }}"
+          --notes-file release-notes.md
+          --latest

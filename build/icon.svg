@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!--
+    Music Writer icon. The G clef is the Bravura glyph U+E050, set as text:
+    scripts/make-icon.ts draws this file with Bravura loaded and writes build/icon.png.
+  -->
+  <title>Music Writer</title>
+  <path d="M232 96 H664 L832 264 V872 A56 56 0 0 1 776 928 H232 A56 56 0 0 1 176 872 V152 A56 56 0 0 1 232 96 Z" fill="#1f5fbf"/>
+  <path d="M664 96 V216 A48 48 0 0 0 712 264 H832 Z" fill="#7aa7ff"/>
+  <text x="500" y="600" font-family="Bravura" font-size="340" fill="#ffffff" text-anchor="middle">&#xE050;</text>
+</svg>
