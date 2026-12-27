@@ -1,10 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { launchApp } from '../support/app';
 
-// Text widths differ by a few tenths of a millimetre between the font rasterisers of the systems, and the
-// descriptions were approved on Windows: in CI they are compared on Windows only (tests § 6.2).
-test.skip(!!process.env['CI'] && process.platform !== 'win32', 'goldens approved on Windows');
-
 /**
  * The page fonts are the bundled ones, not a system fallback.
  * The text description (advance widths) is the same on every platform. Image goldens are compared only

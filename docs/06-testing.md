@@ -77,7 +77,7 @@ The writing e2e tests use real mouse clicks. `tests/support/score-input.ts` turn
 ## 6.2 Goldens
 
 - They compare PNGs at 150 dpi **and** a text description: systems per page, measures per system, notehead positions rounded to 0.1 mm. The description tells you what changed, the image shows you whether it looks bad.
-- Images depend on the rasteriser, so they are compared only where they were approved: for now on my Windows PC (`{name}-win32.png`), never in CI (`CI` set). The text descriptions were approved on Windows too: text widths differ by a few tenths of a millimetre between the font rasterisers of Windows, macOS and Linux, so in CI the goldens run on Windows only.
+- Images depend on the rasteriser, so they are compared only where they were approved: for now on my Windows PC (`{name}-win32.png`), never in CI (`CI` set). The text description is compared on every system. Text widths change by a few tenths of a millimetre with the screen's scale, so the tests always run at 125 %, the scale of the screen where the goldens were approved.
 - `tests/support/documents.ts` and `tests/support/stub-dialogs.ts` open the examples and replace the system dialogs.
 - Playwright never creates a missing golden: they are generated with `npx playwright test --project=golden --update-snapshots`, then looked at.
 - **A golden is never updated to make a test pass.** Only when the change is intended, after looking at the image, with the reason in the commit.

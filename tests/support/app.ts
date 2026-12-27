@@ -30,7 +30,9 @@ export async function launchApp(
     JSON.stringify({ language: 'system', theme: 'system', ...settings }),
   );
   const app = await _electron.launch({
-    args: ['.', ...(profile.args ?? [])],
+    // Text is measured at the screen's scale, a few tenths of a millimetre apart from one scale to another: the
+    // goldens were approved at 125 %, and every machine runs the tests at that scale (tests § 6.2).
+    args: ['.', '--force-device-scale-factor=1.25', ...(profile.args ?? [])],
     env: { ...process.env, MUSIC_WRITER_USER_DATA: userData, MUSIC_WRITER_E2E: '1', ...profile.env },
     // Playwright emulates a light colour scheme by default: the app must follow its own theme instead.
     colorScheme: null,
