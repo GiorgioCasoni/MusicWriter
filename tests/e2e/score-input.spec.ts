@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 import { launchApp, type RunningApp } from '../support/app';
 import {
   clickHead,
+  headPoint,
   clickMeasure,
   clickStaff,
   eventId,
@@ -118,11 +119,13 @@ test('NOT-19: dragging a note moves it by steps, as one undo step', async () => 
   await page.getByTestId('mode-select').click();
   const id = await eventId(page, 0, 0, 0);
   await clickHead(page, id);
-  const from = await staffPoint(page, { part: 0, measure: 0, pitch: ['G', 4] });
-  const to = await staffPoint(page, { part: 0, measure: 0, pitch: ['D', 5] });
+  // The press starts on the drawn head, as a user's does; the pointer then goes up to the line of D5.
+  const from = await headPoint(page, id);
+  const g4 = await staffPoint(page, { part: 0, measure: 0, pitch: ['G', 4] });
+  const d5 = await staffPoint(page, { part: 0, measure: 0, pitch: ['D', 5] });
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  await page.mouse.move(from.x, to.y, { steps: 8 });
+  await page.mouse.move(from.x, from.y + d5.y - g4.y, { steps: 8 });
   await page.mouse.up();
   await laidOut(page);
   expect((await firstEvent())?.notes[0]?.pitch).toEqual({ step: 'D', alter: 0, octave: 5 });

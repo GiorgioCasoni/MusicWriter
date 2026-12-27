@@ -84,15 +84,20 @@ export async function clickStaff(page: Page, target: StaffTarget): Promise<void>
   await laidOut(page);
 }
 
-/** Clicks a head drawn for an event (and note) of the document. */
-export async function clickHead(page: Page, eventId: string, noteIndex = 0, shift = false): Promise<void> {
+/** The screen point of a head drawn for an event (and note) of the document. */
+export async function headPoint(page: Page, eventId: string, noteIndex = 0) {
   await laidOut(page);
   const heads = await page.evaluate(() => window.__musicWriterTest.heads());
   const head =
     heads.find((h) => h.eventId === eventId && (h.noteIndex ?? 0) === noteIndex && !h.onTab) ??
     heads.find((h) => h.eventId === eventId && !h.onTab);
   if (!head) throw new Error(`no head for ${eventId}`);
-  const p = await screenPoint(page, head.page, head.x, head.y, head.widthMm, head.heightMm);
+  return screenPoint(page, head.page, head.x, head.y, head.widthMm, head.heightMm);
+}
+
+/** Clicks a head drawn for an event (and note) of the document. */
+export async function clickHead(page: Page, eventId: string, noteIndex = 0, shift = false): Promise<void> {
+  const p = await headPoint(page, eventId, noteIndex);
   if (shift) await page.keyboard.down('Shift');
   await page.mouse.click(p.x, p.y);
   if (shift) await page.keyboard.up('Shift');
