@@ -420,6 +420,8 @@ function createDocumentWindow(document?: OpenResult): BrowserWindow {
     ...(from ? { x: from.x + 28, y: from.y + 28 } : {}),
     minWidth: 1024,
     minHeight: 700,
+    // Under the tests the window may be larger than the screen (macOS clamps it otherwise).
+    enableLargerThanScreen: isTestRun,
     show: false,
     webPreferences: {
       preload: preloadPath,
@@ -432,6 +434,9 @@ function createDocumentWindow(document?: OpenResult): BrowserWindow {
       navigateOnDragDrop: false,
     },
   });
+  // CI machines have screens of 1024 × 768, and the system shrinks a new window to fit: the right panel would
+  // start closed (interface § 2.1). Under the tests every window starts at 1280 × 800, as on a normal screen.
+  if (isTestRun && !from) window.setSize(1280, 800);
   if (document) handedOver.set(window.webContents, document);
   const id = window.id;
   documentWindows.set(id, window);

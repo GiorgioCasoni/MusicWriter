@@ -114,7 +114,7 @@ jobs:
       # frame a second from Chromium (tests § 6.1).
       - name: End-to-end, golden and sync tests (Linux, virtual display)
         if: runner.os == 'Linux'
-        run: xvfb-run --auto-servernum npx playwright test --project=e2e --project=golden --project=sync
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" npx playwright test --project=e2e --project=golden --project=sync
 
       - name: End-to-end, golden and sync tests
         if: runner.os != 'Linux'

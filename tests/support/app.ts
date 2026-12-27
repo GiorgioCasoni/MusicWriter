@@ -39,6 +39,9 @@ export async function launchApp(
   });
   const page = await app.firstWindow();
   await page.locator('body[data-ready="true"]').waitFor();
+  // The tests expect the layout of a window at least 1280 px wide, with both panels open.
+  const width = await page.evaluate(() => window.outerWidth);
+  if (width < 1280) throw new Error(`The window is ${String(width)} px wide: the tests need 1280 px or more`);
   return {
     app,
     page,

@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { launchApp } from '../support/app';
+
+// Text widths differ by a few tenths of a millimetre between the font rasterisers of the systems, and the
+// descriptions were approved on Windows: in CI they are compared on Windows only (tests § 6.2).
+test.skip(!!process.env['CI'] && process.platform !== 'win32', 'goldens approved on Windows');
 import { EXAMPLES, type Example, exampleText, openText } from '../support/documents';
 
 /**

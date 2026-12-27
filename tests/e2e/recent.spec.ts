@@ -58,10 +58,14 @@ test('DOC-10: a file given at start opens; one opened from the system while the 
     const { page } = run;
     await expect(page.getByTestId('document-name')).toHaveText('primo');
     // A double click in the file manager starts the app again with the file: the running one opens it.
-    const again = spawn(electronPath as unknown as string, ['.', other], {
-      env: { ...process.env, MUSIC_WRITER_USER_DATA: run.userData, MUSIC_WRITER_E2E: '1' },
-      stdio: 'ignore',
-    });
+    const again = spawn(
+      electronPath as unknown as string,
+      ['.', ...(process.platform === 'linux' ? ['--no-sandbox'] : []), other],
+      {
+        env: { ...process.env, MUSIC_WRITER_USER_DATA: run.userData, MUSIC_WRITER_E2E: '1' },
+        stdio: 'ignore',
+      },
+    );
     const exited = new Promise<number | null>((resolve) => again.once('exit', resolve));
     await expect(page.getByTestId('document-name')).toHaveText('secondo', { timeout: 20_000 });
     expect(await exited).toBe(0);

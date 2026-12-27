@@ -12,7 +12,7 @@
 
 Every test name quotes its requirement and is in English, like all the code: `NOT-3: a click on the second line writes G4`.
 
-Where they live: unit tests next to the code (`src/**/x.test.ts`) and in `tests/unit/`; e2e in `tests/e2e/` and, on their own after the others, in `tests/sync/`; goldens in `tests/golden/`, with the references in `tests/golden/__goldens__/`. `tests/support/app.ts` starts the built app with a temporary profile and the chosen preferences.
+Where they live: unit tests next to the code (`src/**/x.test.ts`) and in `tests/unit/`; e2e in `tests/e2e/` and, on their own after the others, in `tests/sync/`; goldens in `tests/golden/`, with the references in `tests/golden/__goldens__/`. `tests/support/app.ts` starts the built app with a temporary profile and the chosen preferences. Under the tests every window starts at 1280 × 800 even on a smaller screen, as on the CI machines, so both panels are open.
 
 Only when the main process runs under tests (`MUSIC_WRITER_E2E=1`) does the page expose `window.__musicWriterTest`, a read-only view of the layout: it opens a document from text, describes the pages, checks clicks, produces PNGs. It never changes the document.
 
@@ -77,7 +77,7 @@ The writing e2e tests use real mouse clicks. `tests/support/score-input.ts` turn
 ## 6.2 Goldens
 
 - They compare PNGs at 150 dpi **and** a text description: systems per page, measures per system, notehead positions rounded to 0.1 mm. The description tells you what changed, the image shows you whether it looks bad.
-- The text description is compared on every system. Images depend on the rasteriser, so they are compared only where they were approved: for now on my Windows PC (`{name}-win32.png`), never in CI (`CI` set). Linux images will come with a Linux CI.
+- Images depend on the rasteriser, so they are compared only where they were approved: for now on my Windows PC (`{name}-win32.png`), never in CI (`CI` set). The text descriptions were approved on Windows too: text widths differ by a few tenths of a millimetre between the font rasterisers of Windows, macOS and Linux, so in CI the goldens run on Windows only.
 - `tests/support/documents.ts` and `tests/support/stub-dialogs.ts` open the examples and replace the system dialogs.
 - Playwright never creates a missing golden: they are generated with `npx playwright test --project=golden --update-snapshots`, then looked at.
 - **A golden is never updated to make a test pass.** Only when the change is intended, after looking at the image, with the reason in the commit.
