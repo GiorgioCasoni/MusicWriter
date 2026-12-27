@@ -9,6 +9,7 @@ spike/audio.js
 *.log
 .DS_Store
 *.tsbuildinfo
+.vscode/
 
 # Guitar Pro files that are not free of rights: local tests only
 tests/fixtures/guitar-pro/private/
